@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask 待办事项</title>
+    <style>
+        /* 简单样式，保证页面整洁 */
+        body {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+        }
+        .todo-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .add-todo {
+            margin-bottom: 20px;
+        }
+        .add-todo input {
+            width: 70%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .add-todo button {
+            padding: 8px 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .todo-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .todo-item.done span {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+        .todo-item button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+        .page-links {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .page-links a {
+            margin: 0 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .page-links a:hover {
+            text-decoration: underline;
+        }
+        .todo-item .actions {
+            display: flex;
+            gap: 5px;
+        }
+        .view-detail-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <div class="todo-container">
+        <h2>我的待办事项</h2>
+
+        <!-- 页面导航链接 -->
+        <div class="page-links">
+            <a href="/">主页</a>
+            <a href="/docs">API文档</a>
+        </div>
+
+        <!-- 添加待办的表单 -->
+        <div class="add-todo">
+            <form method="POST">
+                <input type="text" name="new_todo" placeholder="输入新的待办事项...">
+                <button type="submit">添加</button>
+            </form>
+        </div>
+
+        <!-- 待办列表 -->
+        <div class="todo-list">
+            {% if todos %}
+                {% for todo_id, todo in todos.items() %}
+                    <div class="todo-item {% if todo.completed %}done{% endif %}">
+                        <div>
+                            <!-- 切换完成/未完成状态的复选框 -->
+                            <input type="checkbox"
+                                   onchange="window.location.href='/?toggle={{ todo_id }}'"
+                                   {% if todo.completed %}checked{% endif %}>
+                            <span>{{ todo.title }}</span>
+                        </div>
+                        <div class="actions">
+                            <!-- 查看详情按钮 -->
+                            <button class="view-detail-btn" onclick="window.location.href='/todos/{{ todo_id }}/detail'">详情</button>
+                            <!-- 删除按钮 -->
+                            <button onclick="window.location.href='/?delete={{ todo_id }}'">删除</button>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>暂无待办事项，添加一个吧！</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

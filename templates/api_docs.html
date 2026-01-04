@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask 待办事项 - API文档</title>
+    <style>
+        body {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .api-endpoint {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .method {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #007bff;
+            color: white;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .get { background: #28a745; }
+        .post { background: #007bff; }
+        .put { background: #ffc107; color: #212529; }
+        .delete { background: #dc3545; }
+        h2 { color: #333; }
+        code {
+            background: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Flask 待办事项 - API文档</h1>
+    
+    <p>这是一个简单的待办事项管理应用，提供以下API端点：</p>
+    
+    <div class="api-endpoint">
+        <div>
+            <span class="method get">GET</span>
+            <code>/</code>
+        </div>
+        <p><strong>描述：</strong>返回主页，显示所有待办事项的HTML页面</p>
+        <p><strong>参数：</strong>无</p>
+        <p><strong>返回：</strong>HTML页面</p>
+    </div>
+    
+    <div class="api-endpoint">
+        <div>
+            <span class="method get">GET</span>
+            <code>/todos</code>
+        </div>
+        <p><strong>描述：</strong>获取所有待办事项</p>
+        <p><strong>参数：</strong>无</p>
+        <p><strong>返回：</strong>JSON格式的待办事项列表</p>
+        <p><strong>示例返回：</strong></p>
+        <pre>{
+  "code": 200,
+  "data": [
+    {
+      "id": 1,
+      "title": "示例待办",
+      "completed": false,
+      "create_time": "2023-01-01 12:00:00"
+    }
+  ],
+  "msg": "获取成功"
+}</pre>
+    </div>
+    
+    <div class="api-endpoint">
+        <div>
+            <span class="method post">POST</span>
+            <code>/todos</code>
+        </div>
+        <p><strong>描述：</strong>添加新的待办事项</p>
+        <p><strong>参数：</strong>JSON格式，必须包含<code>title</code>字段</p>
+        <p><strong>返回：</strong>JSON格式的新待办事项信息</p>
+        <p><strong>示例请求：</strong><code>{"title": "新待办事项", "completed": false}</code></p>
+    </div>
+    
+    <div class="api-endpoint">
+        <div>
+            <span class="method get">GET</span>
+            <code>/todos/&lt;id&gt;</code>
+        </div>
+        <p><strong>描述：</strong>获取指定ID的待办事项</p>
+        <p><strong>参数：</strong>ID（路径参数）</p>
+        <p><strong>返回：</strong>JSON格式的单个待办事项信息</p>
+    </div>
+    
+    <div class="api-endpoint">
+        <div>
+            <span class="method put">PUT</span>
+            <code>/todos/&lt;id&gt;</code>
+        </div>
+        <p><strong>描述：</strong>更新指定ID的待办事项</p>
+        <p><strong>参数：</strong>ID（路径参数），JSON格式的更新数据</p>
+        <p><strong>返回：</strong>JSON格式的更新后待办事项信息</p>
+        <p><strong>示例请求：</strong><code>{"title": "更新的标题", "completed": true}</code></p>
+    </div>
+    
+    <div class="api-endpoint">
+        <div>
+            <span class="method delete">DELETE</span>
+            <code>/todos/&lt;id&gt;</code>
+        </div>
+        <p><strong>描述：</strong>删除指定ID的待办事项</p>
+        <p><strong>参数：</strong>ID（路径参数）</p>
+        <p><strong>返回：</strong>JSON格式的删除结果</p>
+    </div>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #e9ecef; border-radius: 5px;">
+        <h3>使用说明</h3>
+        <p>您可以通过主页添加、编辑和删除待办事项，也可以通过API端点进行程序化操作。</p>
+        <p><a href="/">← 返回主页</a></p>
+    </div>
+</body>
+</html>
